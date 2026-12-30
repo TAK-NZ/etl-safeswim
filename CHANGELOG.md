@@ -1,4 +1,8 @@
 # CHANGELOG
+## v1.1.3
+- Update `@tak-ps/node-cot` to 14.69.0 (from 14.63.0). It is a dependency of `@tak-ps/etl`, so it is picked up through the lockfile; the `@tak-ps/etl` range `^14.1.0` already allowed it. The task writes icon paths with an explicit `.png` extension, and the code and tests needed no change
+- Update dependencies: `@tak-ps/etl` 11.6.0, `eslint` 10.17.0, `tsx` 4.23.18 and `typescript-eslint` 8.79.0, and raise the ranges in `package.json` to match. `minimatch` is updated by `npm audit fix` to clear an advisory, so `npm audit` and `npm audit --production` report 0 vulnerabilities. `typescript` stays on 6.0.3, as `typescript-eslint` requires below 6.1.0
+- Use the Node 26 Lambda base image (`public.ecr.aws/lambda/nodejs:26`) in the `Dockerfile` and Node 26 in the deploy and lint workflows, as the other TAK-NZ ETLs do. `engines` stays at `>= 24`
 
 ## v1.1.2
 - Submit features with the `default` Output schema, so CloudTAK styles them with the layer's Field Mappings instead of the legacy Styles. Without a `schema`, `@tak-ps/etl` posts to the legacy `/layer/<id>/cot` endpoint, which only applies the layer's Styles and ignores its Mappings. The task publishes a single unnamed Output schema, which `@tak-ps/etl` exposes as `default`
